@@ -23,6 +23,7 @@ const builderbotRoutes = require("./routes/builderbot");
 const dashboardRoutes = require("./routes/dashboard");
 const notificationRoutes = require("./routes/notification");
 const serviceRoutes = require("./routes/service");
+const helpersRoutes = require("./routes/helpers");
 
 const app = express();
 
@@ -76,6 +77,7 @@ app.use("/api/builderbot", builderbotRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/services", serviceRoutes);
+app.use("/api/helpers", helpersRoutes);
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   const err = new Error("Not Found");

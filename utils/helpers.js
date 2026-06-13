@@ -62,7 +62,7 @@ exports.helpers = {
       // Debugging: Check missing fields before update
       console.log(
         `Before update: ID=${material._id}, missing fields:`,
-        updatedFields
+        updatedFields,
       );
 
       // Apply updates if necessary
@@ -73,9 +73,9 @@ exports.helpers = {
             $set: updatedFields,
             $unset: removeFields.reduce(
               (acc, field) => ({ ...acc, [field]: "" }),
-              {}
+              {},
             ),
-          }
+          },
         );
         console.log(`Updated ID=${material._id}, Set:`, updatedFields);
       }
@@ -101,6 +101,24 @@ exports.helpers = {
     }
     return sortOptions;
   },
+  async resetStorageMaterialsQuantities(owner = "autodetailing") {
+    const result = await StorageMaterial.updateMany({ owner: owner }, { $set: { quantity_in_grams: 0, quantity: 0 } }).then(() => {
+      return "Storage materials quantities reset successfully";
+    }).catch((error) => {
+      console.error("Error resetting storage materials quantities:", error);
+      throw error;
+    });
+
+  },
+  async deleteMaterialsWithZeroQuantity(owner = "autodetailing") {
+    const result = await StorageMaterial.deleteMany({ owner: owner, quantity: 0 }).then(() => {
+      return "Storage materials quantities reset successfully";
+    }).catch((error) => {
+      console.error("Error resetting storage materials quantities:", error);
+      throw error;
+    });
+
+  },
 };
 
 exports.colorCodingList = [
@@ -109,4 +127,3 @@ exports.colorCodingList = [
     value: "",
   },
 ];
-
