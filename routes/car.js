@@ -17,7 +17,7 @@ router.post(
   [verifyRegister.checkCarPlateOrVin],
   controller.register
 );
-router.put("/update/:car_id", controller.update);
+router.put("/update/:car_id", [authJwt.verifyToken], controller.update);
 router.delete("/delete/:car_id", [authJwt.verifyToken], controller.delete);
 /*WARNING: This will delete all appointments, use only on dev environment */
 router.delete("/delete-all", [authJwt.verifyToken], controller.deleteAll);

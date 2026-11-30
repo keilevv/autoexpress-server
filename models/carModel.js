@@ -25,6 +25,38 @@ var carSchema = mongoose.Schema({
   color: {
     type: String,
   },
+  vin: {
+    type: String,
+    trim: true,
+  },
+  trim: {
+    type: String,
+    trim: true,
+  },
+  bodyType: {
+    type: String,
+    trim: true,
+  },
+  paintCode: {
+    type: String,
+    trim: true,
+  },
+  paintFinish: {
+    type: String,
+    trim: true,
+  },
+  engineType: {
+    type: String,
+    trim: true,
+  },
+  transmission: {
+    type: String,
+    trim: true,
+  },
+  equipmentNotes: {
+    type: String,
+    trim: true,
+  },
   clients: [
     {
       type: mongoose.Schema.Types.ObjectId,

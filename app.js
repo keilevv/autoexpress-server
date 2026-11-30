@@ -24,6 +24,8 @@ const dashboardRoutes = require("./routes/dashboard");
 const notificationRoutes = require("./routes/notification");
 const serviceRoutes = require("./routes/service");
 const helpersRoutes = require("./routes/helpers");
+const quotationRoutes = require("./routes/quotation");
+const quotationCatalogRoutes = require("./routes/quotationCatalog");
 
 const app = express();
 
@@ -46,10 +48,12 @@ const corsOptions = {
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
 
-    // In production, you might want to restrict this to specific domains
-    // For now, mirroring origin (true) is what you had, but we'll make it explicit
-    // You can add more logic here to check against an allowlist
-    callback(null, true);
+    const allowlist = config.serverConfig.corsOrigins;
+    if (allowlist.length === 0 || allowlist.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Not allowed by CORS"));
   },
   credentials: true,
   optionsSuccessStatus: 200 // some legacy browsers (IE11, various SmartTVs) choke on 204
@@ -78,6 +82,8 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/helpers", helpersRoutes);
+app.use("/api/quotations", quotationRoutes);
+app.use("/api/quotation-catalog", quotationCatalogRoutes);
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   const err = new Error("Not Found");

@@ -72,6 +72,15 @@ exports.index = async function (req, res) {
               dateFilter["$lte"] = new Date(req.query.end_date);
             query["created_date"] = dateFilter;
             break;
+          case "search":
+          case "plate":
+            // Search by plate (and optionally brand/model) with a broad OR
+            query["$or"] = [
+              { plate: { $regex: filterItem.value, $options: "i" } },
+              { brand: { $regex: filterItem.value, $options: "i" } },
+              { model: { $regex: filterItem.value, $options: "i" } },
+            ];
+            break;
           default:
             query[filterItem.name] = {
               $regex: filterItem.value,

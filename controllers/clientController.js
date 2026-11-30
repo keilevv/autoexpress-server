@@ -85,6 +85,7 @@ exports.index = async function (req, res) {
             query["created_date"] = dateFilter;
             break;
           case "full_name":
+          case "search":
             query["$or"] = [
               { name: { $regex: filterItem.value, $options: "i" } },
               { surname: { $regex: filterItem.value, $options: "i" } },
