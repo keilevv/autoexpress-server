@@ -48,7 +48,14 @@ exports.register = (req, res) => {
 // Handle index actions
 exports.index = async function (req, res) {
   try {
-    const { page = 1, limit = 10, sortBy, sortOrder, ...filter } = req.query;
+    const {
+      page = 1,
+      limit = 10,
+      sortBy,
+      sortOrder,
+      clientId,
+      ...filter
+    } = req.query;
 
     let query = {};
 
@@ -90,6 +97,12 @@ exports.index = async function (req, res) {
         }
       });
     }
+    if (clientId) {
+      if (!mongoose.Types.ObjectId.isValid(clientId)) {
+        return res.status(400).json({ message: "Invalid client id" });
+      }
+      query.clients = new mongoose.Types.ObjectId(clientId);
+    }
     // Apply sorting if any
     let sortOptions = {};
     if (sortBy && sortOrder) {
@@ -124,6 +137,39 @@ exports.index = async function (req, res) {
     return res
       .status(500)
       .send({ message: "Internal server error", description: error });
+  }
+};
+
+exports.getCatalog = async function (req, res) {
+  try {
+    const activeCars = { archived: { $ne: true } };
+    const brand = String(req.query.brand || "").trim();
+    const brandFilter = brand
+      ? {
+          brand: new RegExp(
+            `^${brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
+            "i"
+          ),
+        }
+      : {};
+    const [brands, models] = await Promise.all([
+      Car.distinct("brand", activeCars),
+      brand
+        ? Car.distinct("model", { ...activeCars, ...brandFilter })
+        : Promise.resolve([]),
+    ]);
+
+    return res.json({
+      status: "success",
+      results: {
+        brands: brands.filter(Boolean).sort(),
+        models: models.filter(Boolean).sort(),
+      },
+    });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ message: "Internal server error", description: error });
   }
 };
 

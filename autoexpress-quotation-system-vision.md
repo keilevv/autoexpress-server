@@ -669,6 +669,7 @@ Rules must be declarative and validated. Do not store arbitrary JavaScript to ex
 ```js
 {
   specialty: String,
+  employee: ObjectId,               // optional; employee-specific override
   owner: String,
   currency: String,                 // COP for initial deployment, configurable
   ratePerHour: Number,              // use safe money representation in implementation
@@ -678,6 +679,8 @@ Rules must be declarative and validated. Do not store arbitrary JavaScript to ex
   version: Number
 }
 ```
+
+Employee-specific rates override the default rate for the same specialty when an employee is assigned to a quotation line. Otherwise, the specialty default applies. Configure these values under **Settings > Company > Tarifas por Hora**.
 
 Use a safe money strategy. Preferred options are integer minor units where practical or MongoDB `Decimal128`; avoid uncontrolled floating-point arithmetic for totals. Confirm currency precision and rounding rules before implementation.
 
@@ -939,7 +942,9 @@ POST   /api/quotations/:quotationId/damage-assessment/photos
 GET    /api/quotations/catalog/operations
 GET    /api/quotations/catalog/time-references
 GET    /api/quotations/catalog/rules
-GET    /api/quotations/catalog/labor-rates
+GET    /api/quotation-catalog/labor-rates
+POST   /api/quotation-catalog/labor-rates
+PUT    /api/quotation-catalog/labor-rates/:id
 
 POST   /api/quotations/:quotationId/operations
 PATCH  /api/quotations/:quotationId/operations/:lineId

@@ -240,7 +240,9 @@ async function suggestOperationsFromDamage(quotationId) {
   const [quotation, assessment, laborRates] = await Promise.all([
     Quotation.findById(quotationId).lean(),
     DamageAssessment.findOne({ quotation: quotationId }).lean(),
-    LaborRate.find({ active: true }).lean(),
+    LaborRate.find({ active: true, employee: null })
+      .sort({ specialty: 1, isDefault: -1, updatedAt: -1 })
+      .lean(),
   ]);
 
   if (!quotation) throw new Error("Quotation not found");
@@ -250,7 +252,9 @@ async function suggestOperationsFromDamage(quotationId) {
 
   const rateMap = {};
   laborRates.forEach((r) => {
-    rateMap[r.specialty] = r.hourlyRate;
+    if (rateMap[r.specialty] === undefined) {
+      rateMap[r.specialty] = r.hourlyRate;
+    }
   });
 
   const suggestions = await aiService.suggestOperations({

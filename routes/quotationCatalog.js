@@ -9,6 +9,7 @@ router.post("/operations", [authJwt.verifyToken], controller.createOperation);
 
 router.get("/labor-rates", [authJwt.verifyToken], controller.listLaborRates);
 router.post("/labor-rates", [authJwt.verifyToken], controller.createLaborRate);
+router.put("/labor-rates/:id", [authJwt.verifyToken], controller.updateLaborRate);
 
 router.get("/time-references", [authJwt.verifyToken], controller.listTimeReferences);
 router.post("/time-references", [authJwt.verifyToken], controller.createTimeReference);

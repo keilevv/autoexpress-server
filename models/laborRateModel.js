@@ -7,6 +7,11 @@ const laborRateSchema = new mongoose.Schema(
       enum: ["bodywork", "paint", "mechanical", "electrical", "calibration"],
       required: true,
     },
+    employee: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Employee",
+      default: null,
+    },
     name: {
       type: String,
       required: true,
@@ -42,5 +47,6 @@ const laborRateSchema = new mongoose.Schema(
 );
 
 laborRateSchema.index({ specialty: 1, active: 1, isDefault: 1 });
+laborRateSchema.index({ specialty: 1, employee: 1, active: 1 });
 
 module.exports = mongoose.model("LaborRate", laborRateSchema);

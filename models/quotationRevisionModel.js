@@ -13,6 +13,10 @@ const revisionLineItemSchema = new mongoose.Schema(
       enum: ["bodywork", "paint", "mechanical", "electrical", "calibration"],
       required: true,
     },
+    employee: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Employee",
+    },
     hours: { type: Number, default: 0, min: 0 },
     hourlyRate: { type: Number, default: 0, min: 0 },
     laborTotal: { type: Number, default: 0, min: 0 },
